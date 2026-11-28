@@ -43,7 +43,7 @@ public class ZakrnePopup : Form {
 
   protected override void OnShown(EventArgs e) {
     base.OnShown(e);
-    // نعيد الإظهار صراحةً: أول ShowWindow في عملية مخفية قد يُستبدل بالإخفاء.
+    // Show again explicitly: the first ShowWindow of a hidden-started process may be turned into a hide.
     ShowWindow(Handle, 4); // SW_SHOWNOACTIVATE
     SetWindowPos(Handle, new IntPtr(-1), Left, Top, Width, Height, 0x0010 | 0x0040); // TOPMOST, NOACTIVATE|SHOWWINDOW
     life.Start(); fade.Start();
