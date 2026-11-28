@@ -187,7 +187,7 @@ export class Controller implements vscode.Disposable {
       forceSystemNotice,
     );
     const done = (): void => this.endNag();
-    if (this.settings.display.mode === 'notification') {
+    if (this.settings.display.prayerMode === 'notification') {
       void vscode.window
         .showInformationMessage(`حان وقت صلاة ${label}`, 'تم')
         .then((choice: string | undefined) => {
@@ -259,8 +259,8 @@ export class Controller implements vscode.Disposable {
     const mode = this.settings.display.systemNotification;
     if (mode === 'off' || (kind === 'dhikr' && mode !== 'all')) return;
     if (!force && vscode.window.state.focused) return;
-    void sendSystemNotification(title, body).then((ok) => {
-      if (!ok) this.output.appendLine('[notify] تعذّر إرسال إشعار النظام (قد يلزم تثبيت notify-send على لينكس)');
+    void sendSystemNotification(title, body, {
+      onError: (reason) => this.output.appendLine(`[notify] تعذّر إرسال إشعار النظام: ${reason}`),
     });
   }
 

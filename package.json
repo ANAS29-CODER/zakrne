@@ -393,6 +393,20 @@
         },
         "azkar.display.mode": {
           "type": "string",
+          "default": "notification",
+          "scope": "application",
+          "enum": [
+            "notification",
+            "card"
+          ],
+          "enumDescriptions": [
+            "إشعار عائم صغير في زاوية VS Code لا يقاطع عملك",
+            "بطاقة كبيرة بجانب المحرر تُغلق تلقائياً"
+          ],
+          "description": "طريقة عرض الأذكار."
+        },
+        "azkar.display.prayerMode": {
+          "type": "string",
           "default": "card",
           "scope": "application",
           "enum": [
@@ -400,10 +414,10 @@
             "notification"
           ],
           "enumDescriptions": [
-            "بطاقة تظهر بجانب المحرر دون سحب التركيز",
-            "إشعار VS Code المعتاد"
+            "بطاقة بجانب المحرر مع زر «تم»",
+            "إشعار عائم في زاوية VS Code مع زر «تم»"
           ],
-          "description": "طريقة عرض الذكر."
+          "description": "طريقة عرض تنبيه دخول وقت الصلاة."
         },
         "azkar.display.systemNotification": {
           "type": "string",

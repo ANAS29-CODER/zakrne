@@ -147,3 +147,9 @@ test('systemNotification إعداد افتراضي', () => {
   assert.equal(normalizeSettings(() => undefined).display.systemNotification, 'prayer');
   assert.equal(normalizeSettings((k) => ({ 'display.systemNotification': 'bad' })[k]).display.systemNotification, 'prayer');
 });
+
+test('العرض الافتراضي: الأذكار إشعار عائم، والصلاة بطاقة', () => {
+  const d = normalizeSettings(() => undefined);
+  assert.equal(d.display.mode, 'notification');
+  assert.equal(d.display.prayerMode, 'card');
+});

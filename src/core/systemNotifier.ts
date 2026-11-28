@@ -64,6 +64,8 @@ export interface NotifierDeps {
   readonly spawn: typeof nodeSpawn;
   readonly isAvailable: (bin: string) => boolean;
   readonly timeoutMs: number;
+  /** يستقبل سبب الفشل (مختصراً) للتسجيل في قناة الإخراج. */
+  readonly onError?: (message: string) => void;
 }
 
 /** يرسل إشعاراً للنظام. لا يرمي أبداً؛ يعيد true عند النجاح فقط. */
@@ -84,30 +86,36 @@ export function sendSystemNotification(
 
   return new Promise<boolean>((resolve) => {
     let done = false;
-    const finish = (ok: boolean): void => {
+    let stderr = '';
+    const finish = (ok: boolean, reason?: string): void => {
       if (done) return;
       done = true;
       clearTimeout(guard);
+      if (!ok) d.onError?.((reason ?? stderr).replace(/\s+/g, ' ').trim().slice(0, 400));
       resolve(ok);
     };
     let child: ReturnType<typeof nodeSpawn>;
     try {
       child = d.spawn(command.command, [...command.args], {
-        stdio: 'ignore',
+        stdio: ['ignore', 'ignore', 'pipe'],
         windowsHide: true,
         shell: false,
         env: { ...process.env, ...command.env },
       });
-    } catch {
+    } catch (error) {
+      d.onError?.(error instanceof Error ? error.message : String(error));
       return resolve(false);
     }
+    child.stderr?.on('data', (chunk: Buffer) => {
+      if (stderr.length < 2000) stderr += chunk.toString('utf8');
+    });
     const guard = setTimeout(() => {
       child.kill();
-      finish(false);
+      finish(false, 'انتهت المهلة');
     }, d.timeoutMs);
     guard.unref?.();
-    child.once('error', () => finish(false));
-    child.once('exit', (code) => finish(code === 0));
+    child.once('error', (error) => finish(false, error.message));
+    child.once('exit', (code) => finish(code === 0, stderr || `exit ${code}`));
   });
 }
 
