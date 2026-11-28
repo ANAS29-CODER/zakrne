@@ -2,7 +2,7 @@
   "name": "zakrne",
   "displayName": "ذكرني - Zakrne",
   "description": "ذكرني: أذكار بتنبيه مرئي وصوتي، ومواقيت الصلاة مع الأذان، داخل VS Code. خفيفة وآمنة ومجانية. | Zakrne: azkar reminders, prayer times and adhan.",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "publisher": "anasouda",
   "license": "MIT",
   "author": {
@@ -439,6 +439,14 @@
           ],
           "scope": "application",
           "description": "إظهار إشعار من نظام التشغيل (خارج VS Code) عندما تكون نافذة VS Code غير نشطة، كأن تكون في المتصفح."
+        },
+        "azkar.display.notificationSeconds": {
+          "type": "integer",
+          "default": 7,
+          "minimum": 3,
+          "maximum": 60,
+          "scope": "application",
+          "description": "مدة بقاء إشعار الذكر العائم داخل VS Code بالثواني قبل أن يختفي وحده."
         },
         "azkar.display.cardSeconds": {
           "type": "integer",

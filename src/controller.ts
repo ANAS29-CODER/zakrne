@@ -248,7 +248,12 @@ export class Controller implements vscode.Disposable {
 
   private present(card: ReturnType<typeof dhikrCard>, plainText: string): void {
     if (this.settings.display.mode === 'notification') {
-      void vscode.window.showInformationMessage(plainText);
+      // إشعارات VS Code العادية لا تُغلق برمجياً؛ إشعار «التقدّم» يختفي عند انتهاء الوعد.
+      const ms = this.settings.display.notificationSeconds * 1000;
+      void vscode.window.withProgress(
+        { location: vscode.ProgressLocation.Notification, title: plainText, cancellable: false },
+        () => new Promise<void>((resolve) => setTimeout(resolve, ms)),
+      );
     } else {
       this.card.show(card, this.settings.display.cardSeconds);
     }

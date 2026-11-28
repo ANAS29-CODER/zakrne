@@ -46,6 +46,8 @@ export interface AzkarSettings {
     readonly mode: DisplayMode;
     readonly prayerMode: DisplayMode;
     readonly cardSeconds: number;
+    /** مدة بقاء إشعار الذكر العائم داخل VS Code. */
+    readonly notificationSeconds: number;
     /** إشعار نظام التشغيل عندما تكون نافذة VS Code غير نشطة. */
     readonly systemNotification: 'off' | 'prayer' | 'all';
   };
@@ -149,6 +151,7 @@ export function normalizeSettings(get: SettingsGetter): AzkarSettings {
       mode: oneOf(get('display.mode'), ['card', 'notification'] as const, 'notification'),
       prayerMode: oneOf(get('display.prayerMode'), ['card', 'notification'] as const, 'card'),
       cardSeconds: int(get('display.cardSeconds'), 20, 5, 120),
+      notificationSeconds: int(get('display.notificationSeconds'), 7, 3, 60),
       systemNotification: oneOf(get('display.systemNotification'), ['off', 'prayer', 'all'] as const, 'all'),
     },
     content: {

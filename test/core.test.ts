@@ -158,4 +158,5 @@ test('العرض الافتراضي: الأذكار إشعار عائم، وال
   const d = normalizeSettings(() => undefined);
   assert.equal(d.display.mode, 'notification');
   assert.equal(d.display.prayerMode, 'card');
+  assert.equal(d.display.notificationSeconds, 7);
 });
