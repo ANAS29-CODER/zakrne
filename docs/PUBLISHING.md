@@ -10,11 +10,11 @@
    - سجّل في dev.azure.com، ثم User settings ← Personal access tokens:
      Organization = All accessible organizations، Scopes = Marketplace ← Manage.
    - من marketplace.visualstudio.com/manage أنشئ Publisher.
-     **يجب أن يطابق معرّفه حقل `publisher` في package.json** (حالياً `anas29-coder`).
-   - `npx vsce login anas29-coder`
+     **يجب أن يطابق معرّفه حقل `publisher` في package.json** (`anasouda`).
+   - `npx vsce login anasouda`
 3. **Open VSX** (لـ Cursor وVSCodium):
    - سجّل في open-vsx.org بحساب GitHub، ووقّع Publisher Agreement، وأنشئ Access Token.
-   - `npx ovsx create-namespace anas29-coder -p <token>`
+   - `npx ovsx create-namespace anasouda -p <token>`
 
 ## كل إصدار
 ```
