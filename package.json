@@ -488,7 +488,7 @@
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "test": "tsx --test test/core.test.ts test/logic.test.ts",
     "vscode:prepublish": "npm run typecheck && npm test && node esbuild.mjs --production",
     "package": "vsce package --no-dependencies",
     "publish:vsce": "vsce publish --no-dependencies"
