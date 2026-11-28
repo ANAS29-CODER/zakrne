@@ -1,0 +1,508 @@
+{
+  "name": "zakrne",
+  "displayName": "ذكرني - Zakrne",
+  "description": "ذكرني: أذكار بتنبيه مرئي وصوتي، ومواقيت الصلاة مع الأذان، داخل VS Code. خفيفة وآمنة ومجانية. | Zakrne: azkar reminders, prayer times and adhan.",
+  "version": "0.1.0",
+  "publisher": "anas29-coder",
+  "license": "MIT",
+  "author": {
+    "name": "Anas Ouda"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ANAS29-CODER/zakrne.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ANAS29-CODER/zakrne/issues"
+  },
+  "homepage": "https://github.com/ANAS29-CODER/zakrne#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "zakrne",
+    "ذكرني",
+    "azkar",
+    "adhkar",
+    "athkar",
+    "dhikr",
+    "zikr",
+    "adhan",
+    "azan",
+    "prayer times",
+    "salah",
+    "muslim",
+    "islam",
+    "quran",
+    "hisn al-muslim",
+    "أذكار",
+    "مواقيت الصلاة",
+    "أذان",
+    "صلاة"
+  ],
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#14110F",
+    "theme": "dark"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "azkar.showTimes",
+        "title": "عرض مواقيت اليوم",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.showDhikr",
+        "title": "عرض ذكر الآن",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.stopSound",
+        "title": "إيقاف الصوت",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.testAdhan",
+        "title": "تجربة الأذان",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.detectLocation",
+        "title": "تحديد الموقع تلقائياً",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.setManualLocation",
+        "title": "إدخال الموقع يدوياً",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.chooseAdhan",
+        "title": "اختيار صوت الأذان",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.chooseHisnChapters",
+        "title": "اختيار أبواب حصن المسلم",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.clearAudioCache",
+        "title": "حذف الأصوات المخزّنة مؤقتاً",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.setInterval",
+        "title": "تغيير الفاصل بين الأذكار",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.openSettings",
+        "title": "فتح الإعدادات",
+        "category": "ذكرني"
+      }
+    ],
+    "configuration": {
+      "title": "الأذكار ومواقيت الصلاة",
+      "properties": {
+        "azkar.prayer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "تفعيل مواقيت الصلاة وعرض الصلاة القادمة في شريط الحالة."
+        },
+        "azkar.prayer.method": {
+          "type": "string",
+          "default": "auto",
+          "scope": "application",
+          "enum": [
+            "auto",
+            "MuslimWorldLeague",
+            "Egyptian",
+            "Karachi",
+            "UmmAlQura",
+            "Dubai",
+            "MoonsightingCommittee",
+            "NorthAmerica",
+            "Kuwait",
+            "Qatar",
+            "Singapore",
+            "Tehran",
+            "Turkey"
+          ],
+          "enumDescriptions": [
+            "تلقائي حسب الدولة (تقريبي، تحقق من توقيت مسجدك المحلي)",
+            "رابطة العالم الإسلامي",
+            "الهيئة المصرية العامة للمساحة",
+            "جامعة العلوم الإسلامية بكراتشي",
+            "أم القرى (مكة المكرمة)",
+            "دبي",
+            "لجنة رؤية الهلال",
+            "أمريكا الشمالية (ISNA)",
+            "الكويت",
+            "قطر",
+            "سنغافورة",
+            "طهران (معهد الجيوفيزياء)",
+            "تركيا (رئاسة الشؤون الدينية)"
+          ],
+          "description": "طريقة حساب المواقيت."
+        },
+        "azkar.prayer.madhab": {
+          "type": "string",
+          "default": "shafi",
+          "scope": "application",
+          "enum": [
+            "shafi",
+            "hanafi"
+          ],
+          "enumDescriptions": [
+            "الجمهور: العصر عند مصير ظل الشيء مثله",
+            "الحنفي: العصر عند مصير ظل الشيء مثليه"
+          ],
+          "description": "طريقة حساب وقت العصر."
+        },
+        "azkar.prayer.highLatitudeRule": {
+          "type": "string",
+          "default": "auto",
+          "scope": "application",
+          "enum": [
+            "auto",
+            "middleOfTheNight",
+            "seventhOfTheNight",
+            "twilightAngle"
+          ],
+          "enumDescriptions": [
+            "تلقائي حسب خط العرض",
+            "منتصف الليل",
+            "سُبع الليل",
+            "زاوية الشفق"
+          ],
+          "description": "قاعدة الفجر والعشاء في المناطق عالية خطوط العرض."
+        },
+        "azkar.prayer.adjustments": {
+          "type": "object",
+          "scope": "application",
+          "additionalProperties": false,
+          "default": {
+            "fajr": 0,
+            "dhuhr": 0,
+            "asr": 0,
+            "maghrib": 0,
+            "isha": 0
+          },
+          "properties": {
+            "fajr": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 60,
+              "default": 0
+            },
+            "dhuhr": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 60,
+              "default": 0
+            },
+            "asr": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 60,
+              "default": 0
+            },
+            "maghrib": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 60,
+              "default": 0
+            },
+            "isha": {
+              "type": "integer",
+              "minimum": -60,
+              "maximum": 60,
+              "default": 0
+            }
+          },
+          "description": "تعديل يدوي لكل صلاة بالدقائق (موجب للتأخير وسالب للتقديم) لمطابقة توقيت مسجدك."
+        },
+        "azkar.location.mode": {
+          "type": "string",
+          "default": "auto",
+          "scope": "application",
+          "enum": [
+            "auto",
+            "manual"
+          ],
+          "enumDescriptions": [
+            "تحديد تقريبي بالـ IP بعد موافقتك (طلب واحد، ويُخزَّن)",
+            "إحداثيات تدخلها بنفسك (لا يُرسَل أي طلب)"
+          ],
+          "description": "طريقة تحديد الموقع."
+        },
+        "azkar.location.latitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": -90,
+          "maximum": 90,
+          "scope": "application",
+          "description": "خط العرض عند اختيار الموقع اليدوي."
+        },
+        "azkar.location.longitude": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null,
+          "minimum": -180,
+          "maximum": 180,
+          "scope": "application",
+          "description": "خط الطول عند اختيار الموقع اليدوي."
+        },
+        "azkar.adhan.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "تنبيه عند دخول وقت الصلاة."
+        },
+        "azkar.adhan.prayers": {
+          "type": "array",
+          "uniqueItems": true,
+          "scope": "application",
+          "default": [
+            "fajr",
+            "dhuhr",
+            "asr",
+            "maghrib",
+            "isha"
+          ],
+          "items": {
+            "type": "string",
+            "enum": [
+              "fajr",
+              "dhuhr",
+              "asr",
+              "maghrib",
+              "isha"
+            ],
+            "enumDescriptions": [
+              "الفجر",
+              "الظهر",
+              "العصر",
+              "المغرب",
+              "العشاء"
+            ]
+          },
+          "description": "الصلوات التي يُنبَّه عندها."
+        },
+        "azkar.adhan.playSound": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "تشغيل صوت عند دخول الوقت."
+        },
+        "azkar.adhan.soundFile": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "markdownDescription": "مسار ملف صوت الأذان (mp3 أو wav أو ogg أو m4a). استخدم الأمر **اختيار صوت الأذان**. إذا تُرك فارغاً تُشغَّل نغمة قصيرة."
+        },
+        "azkar.adhan.repeatMinutes": {
+          "type": "integer",
+          "default": 5,
+          "minimum": 0,
+          "maximum": 60,
+          "scope": "application",
+          "description": "بعد دخول وقت الصلاة يتكرر التنبيه كل كم دقيقة حتى تضغط «تم». اجعلها 0 لإيقاف التكرار."
+        },
+        "azkar.adhan.maxRepeats": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 30,
+          "scope": "application",
+          "description": "أقصى عدد مرات لتكرار تنبيه الصلاة إن لم تضغط «تم»."
+        },
+        "azkar.reminder.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "عرض ذكر كل فترة زمنية."
+        },
+        "azkar.reminder.intervalMinutes": {
+          "type": "integer",
+          "default": 15,
+          "minimum": 5,
+          "maximum": 720,
+          "scope": "application",
+          "description": "الفاصل بين الأذكار بالدقائق."
+        },
+        "azkar.reminder.order": {
+          "type": "string",
+          "default": "random",
+          "scope": "application",
+          "enum": [
+            "random",
+            "sequential"
+          ],
+          "enumDescriptions": [
+            "عشوائي دون تكرار حتى تُعرض كلها",
+            "بالترتيب"
+          ],
+          "description": "ترتيب عرض الأذكار."
+        },
+        "azkar.reminder.playSound": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "تشغيل الذكر صوتياً عند توفر تسجيل له."
+        },
+        "azkar.reminder.quietStart": {
+          "type": "string",
+          "default": "",
+          "pattern": "^$|^([01]\\d|2[0-3]):[0-5]\\d$",
+          "scope": "application",
+          "description": "بداية ساعات الهدوء بصيغة HH:MM (مثل 23:00). اتركها فارغة لتعطيل ساعات الهدوء."
+        },
+        "azkar.reminder.quietEnd": {
+          "type": "string",
+          "default": "",
+          "pattern": "^$|^([01]\\d|2[0-3]):[0-5]\\d$",
+          "scope": "application",
+          "description": "نهاية ساعات الهدوء بصيغة HH:MM (مثل 06:00)."
+        },
+        "azkar.display.mode": {
+          "type": "string",
+          "default": "card",
+          "scope": "application",
+          "enum": [
+            "card",
+            "notification"
+          ],
+          "enumDescriptions": [
+            "بطاقة تظهر بجانب المحرر دون سحب التركيز",
+            "إشعار VS Code المعتاد"
+          ],
+          "description": "طريقة عرض الذكر."
+        },
+        "azkar.display.systemNotification": {
+          "type": "string",
+          "default": "prayer",
+          "enum": [
+            "off",
+            "prayer",
+            "all"
+          ],
+          "enumDescriptions": [
+            "بدون إشعارات نظام التشغيل",
+            "للصلاة فقط",
+            "للصلاة وللأذكار"
+          ],
+          "scope": "application",
+          "description": "إظهار إشعار من نظام التشغيل (خارج VS Code) عندما تكون نافذة VS Code غير نشطة، كأن تكون في المتصفح."
+        },
+        "azkar.display.cardSeconds": {
+          "type": "integer",
+          "default": 20,
+          "minimum": 5,
+          "maximum": 120,
+          "scope": "application",
+          "description": "مدة بقاء البطاقة بالثواني قبل أن تُغلق تلقائياً."
+        },
+        "azkar.content.includeSeed": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "تضمين مجموعة الأذكار الأساسية المرفقة."
+        },
+        "azkar.content.hisnChapters": {
+          "type": "array",
+          "default": [],
+          "scope": "application",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "markdownDescription": "أرقام أبواب حصن المسلم المختارة. استخدم الأمر **اختيار أبواب حصن المسلم** بدل تعديلها يدوياً."
+        },
+        "azkar.content.custom": {
+          "type": "array",
+          "default": [],
+          "scope": "application",
+          "items": {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "type": "string",
+                "maxLength": 2000,
+                "description": "نص الذكر."
+              },
+              "repeat": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 1000,
+                "description": "عدد التكرار."
+              },
+              "audioFile": {
+                "type": "string",
+                "description": "مسار ملف صوتي محلي لهذا الذكر (اختياري)."
+              }
+            }
+          },
+          "description": "أذكارك الخاصة."
+        },
+        "azkar.statusBar.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "عرض الصلاة القادمة في شريط الحالة."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test \"test/**/*.test.ts\"",
+    "vscode:prepublish": "npm run typecheck && npm test && node esbuild.mjs --production",
+    "package": "vsce package --no-dependencies",
+    "publish:vsce": "vsce publish --no-dependencies"
+  },
+  "dependencies": {
+    "adhan": "4.4.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  },
+  "preview": true
+}

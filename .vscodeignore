@@ -1,0 +1,17 @@
+.vscode/**
+.github/**
+src/**
+test/**
+docs/**
+node_modules/**
+**/*.ts
+**/*.map
+tsconfig.json
+esbuild.mjs
+.gitignore
+.prettierrc
+.editorconfig
+**/.DS_Store
+resources/icon.svg
+resources/seed.json
+media/**
