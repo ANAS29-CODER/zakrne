@@ -258,7 +258,11 @@ export class Controller implements vscode.Disposable {
   private systemNotice(title: string, body: string, kind: 'prayer' | 'dhikr', force: boolean): void {
     const mode = this.settings.display.systemNotification;
     if (mode === 'off' || (kind === 'dhikr' && mode !== 'all')) return;
-    if (!force && vscode.window.state.focused) return;
+    if (!force && vscode.window.state.focused) {
+      this.output.appendLine(`[notify] ${kind}: نافذة VS Code نشطة، فلا حاجة لإشعار النظام`);
+      return;
+    }
+    this.output.appendLine(`[notify] ${kind}: إرسال إشعار النظام`);
     void sendSystemNotification(title, body, {
       onError: (reason) => this.output.appendLine(`[notify] تعذّر إرسال إشعار النظام: ${reason}`),
     });
@@ -270,6 +274,13 @@ export class Controller implements vscode.Disposable {
     } catch (error) {
       this.log('audio', error);
     }
+  }
+
+  /** يعرض ذكراً بعد 10 ثوانٍ بالمسار المعتاد، لتجربة الإشعار وأنت خارج VS Code. */
+  testDhikrLater(): void {
+    void vscode.window.showInformationMessage('سيظهر ذكر بعد 10 ثوانٍ. انتقل الآن إلى المتصفح أو أي برنامج آخر.');
+    const timer = setTimeout(() => void this.showDhikr(), 10_000);
+    timer.unref?.();
   }
 
   async testAdhan(): Promise<void> {

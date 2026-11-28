@@ -2,7 +2,7 @@
   "name": "zakrne",
   "displayName": "ذكرني - Zakrne",
   "description": "ذكرني: أذكار بتنبيه مرئي وصوتي، ومواقيت الصلاة مع الأذان، داخل VS Code. خفيفة وآمنة ومجانية. | Zakrne: azkar reminders, prayer times and adhan.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "publisher": "anasouda",
   "license": "MIT",
   "author": {
@@ -83,6 +83,11 @@
       {
         "command": "azkar.testAdhan",
         "title": "تجربة الأذان",
+        "category": "ذكرني"
+      },
+      {
+        "command": "azkar.testDhikr",
+        "title": "تجربة إشعار الذكر (بعد 10 ثوانٍ)",
         "category": "ذكرني"
       },
       {

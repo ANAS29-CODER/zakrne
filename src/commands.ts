@@ -20,6 +20,7 @@ export function registerCommands(
   register('azkar.showDhikr', () => controller.showDhikr());
   register('azkar.stopSound', () => controller.stopSound());
   register('azkar.testAdhan', () => controller.testAdhan());
+  register('azkar.testDhikr', () => controller.testDhikrLater());
   register('azkar.detectLocation', () => controller.detectLocation(true));
   register('azkar.openSettings', () =>
     vscode.commands.executeCommand('workbench.action.openSettings', '@ext:' + context.extension.id),
