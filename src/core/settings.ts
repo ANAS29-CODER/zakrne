@@ -149,7 +149,7 @@ export function normalizeSettings(get: SettingsGetter): AzkarSettings {
       mode: oneOf(get('display.mode'), ['card', 'notification'] as const, 'notification'),
       prayerMode: oneOf(get('display.prayerMode'), ['card', 'notification'] as const, 'card'),
       cardSeconds: int(get('display.cardSeconds'), 20, 5, 120),
-      systemNotification: oneOf(get('display.systemNotification'), ['off', 'prayer', 'all'] as const, 'prayer'),
+      systemNotification: oneOf(get('display.systemNotification'), ['off', 'prayer', 'all'] as const, 'all'),
     },
     content: {
       includeSeed: bool(get('content.includeSeed'), true),

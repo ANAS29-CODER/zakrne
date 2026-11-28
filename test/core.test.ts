@@ -144,8 +144,8 @@ test('sendSystemNotification لا يرمي ويعيد نتيجة صحيحة', as
 });
 
 test('systemNotification إعداد افتراضي', () => {
-  assert.equal(normalizeSettings(() => undefined).display.systemNotification, 'prayer');
-  assert.equal(normalizeSettings((k) => ({ 'display.systemNotification': 'bad' })[k]).display.systemNotification, 'prayer');
+  assert.equal(normalizeSettings(() => undefined).display.systemNotification, 'all');
+  assert.equal(normalizeSettings((k) => ({ 'display.systemNotification': 'bad' })[k]).display.systemNotification, 'all');
 });
 
 test('العرض الافتراضي: الأذكار إشعار عائم، والصلاة بطاقة', () => {
