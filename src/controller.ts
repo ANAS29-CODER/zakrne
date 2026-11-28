@@ -264,6 +264,7 @@ export class Controller implements vscode.Disposable {
     }
     this.output.appendLine(`[notify] ${kind}: إرسال إشعار النظام`);
     void sendSystemNotification(title, body, {
+      seconds: kind === 'prayer' ? 60 : this.settings.display.cardSeconds,
       onError: (reason) => this.output.appendLine(`[notify] تعذّر إرسال إشعار النظام: ${reason}`),
     });
   }

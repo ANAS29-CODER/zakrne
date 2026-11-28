@@ -105,10 +105,16 @@ import { EventEmitter } from 'node:events';
 
 test('إشعار النظام: أوامر الأنظمة الثلاثة والنص لا يدخل في نص الأمر', () => {
   const evil = `"; Remove-Item C:\\ -Recurse; $(rm -rf /) --urgency=critical`;
-  const win = buildNotifyCommand('win32', 'ت', evil, () => true)!;
+  const win = buildNotifyCommand('win32', 'ت', evil, () => true, 20)!;
   assert.equal(win.command, 'powershell.exe');
+  assert.ok(win.args.includes('-EncodedCommand'));
   assert.ok(!win.args.join(' ').includes('Remove-Item'));
   assert.ok(win.env?.['AZKAR_BODY']?.includes('Remove-Item')); // النص في البيئة فقط
+  assert.equal(win.env?.['AZKAR_SECONDS'], '20');
+  const script = Buffer.from(win.args[win.args.length - 1]!, 'base64').toString('utf16le');
+  assert.ok(script.includes('class ZakrnePopup'));
+  assert.ok(script.includes('$env:AZKAR_BODY'));
+  assert.ok(!script.includes('Remove-Item'));
 
   const mac = buildNotifyCommand('darwin', 'عنوان', evil, () => true)!;
   assert.equal(mac.command, 'osascript');
