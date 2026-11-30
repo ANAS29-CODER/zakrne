@@ -1,0 +1,60 @@
+<idea-plugin>
+    <id>com.anasouda.zakrne</id>
+    <name>Zakrne - Azkar and Prayer Times</name>
+    <vendor url="https://github.com/ANAS29-CODER/zakrne">Anas Ouda</vendor>
+
+    <description><![CDATA[
+<p><b>Zakrne (ذكرني)</b> reminds you of <i>dhikr</i> (Islamic remembrance) and prayer times while you code,
+without breaking your focus. Arabic interface. Free, open source, no tracking.</p>
+<ul>
+  <li>A short dhikr every 15 minutes (configurable) as a notification that hides itself, with a soft sound.</li>
+  <li>Prayer times calculated locally from your location, with an adhan alert that repeats until you press <b>Done</b>.</li>
+  <li>A small always-on-top popup when you are outside the IDE (e.g. in the browser). Windows, macOS and Linux.</li>
+  <li>Your own azkar, quiet hours, calculation methods, status bar countdown.</li>
+</ul>
+<hr/>
+<div dir="rtl">
+<p><b>ذكرني</b>: إضافة مجانية تذكّرك بالذكر وبمواقيت الصلاة وأنت تعمل، دون أن تقاطع تركيزك.</p>
+<ul>
+  <li>ذكر كل 15 دقيقة (قابلة للتغيير) في إشعار يختفي وحده، مع صوت هادئ.</li>
+  <li>مواقيت الصلاة تُحسب على جهازك حسب موقعك، وتنبيه بالأذان يتكرر حتى تضغط «تم».</li>
+  <li>نافذة صغيرة فوق أي برنامج عندما تكون خارج بيئة التطوير.</li>
+  <li>أذكارك الخاصة، ساعات هدوء، طرق حساب متعددة، والوقت المتبقي في شريط الحالة.</li>
+</ul>
+<p>Tools ← ذكرني</p>
+</div>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="Zakrne" displayType="BALLOON"/>
+        <notificationGroup id="Zakrne Prayer" displayType="STICKY_BALLOON"/>
+        <applicationConfigurable parentId="tools"
+                                 instance="com.anasouda.zakrne.ui.ZakrneConfigurable"
+                                 id="com.anasouda.zakrne.settings"
+                                 displayName="ذكرني - Zakrne"/>
+        <statusBarWidgetFactory id="ZakrneStatus"
+                                implementation="com.anasouda.zakrne.ui.ZakrneStatusBarWidgetFactory"
+                                order="first"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="com.anasouda.zakrne.ZakrneAppListener" topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+
+    <actions>
+        <group id="Zakrne.Menu" text="ذكرني" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="Zakrne.ShowDhikr" class="com.anasouda.zakrne.actions.ZakrneActions$ShowDhikr" text="عرض ذكر الآن"/>
+            <action id="Zakrne.ShowTimes" class="com.anasouda.zakrne.actions.ZakrneActions$ShowTimes" text="عرض مواقيت اليوم"/>
+            <action id="Zakrne.TestAdhan" class="com.anasouda.zakrne.actions.ZakrneActions$TestAdhan" text="تجربة الأذان"/>
+            <action id="Zakrne.TestDhikrLater" class="com.anasouda.zakrne.actions.ZakrneActions$TestDhikrLater" text="تجربة إشعار الذكر (بعد 10 ثوانٍ)"/>
+            <action id="Zakrne.StopSound" class="com.anasouda.zakrne.actions.ZakrneActions$StopSound" text="إيقاف الصوت"/>
+            <separator/>
+            <action id="Zakrne.DetectLocation" class="com.anasouda.zakrne.actions.DetectLocationAction" text="تحديد الموقع تلقائياً"/>
+            <action id="Zakrne.ManualLocation" class="com.anasouda.zakrne.actions.ManualLocationAction" text="إدخال الموقع يدوياً"/>
+            <action id="Zakrne.OpenSettings" class="com.anasouda.zakrne.actions.ZakrneActions$OpenSettings" text="الإعدادات"/>
+        </group>
+    </actions>
+</idea-plugin>

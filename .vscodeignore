@@ -15,3 +15,5 @@ esbuild.mjs
 resources/icon.svg
 resources/seed.json
 media/**
+jetbrains/**
+docs/**

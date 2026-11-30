@@ -21,6 +21,8 @@
 </p>
 
 ## التثبيت
+**Android Studio وبيئات JetBrains:** متوفرة كإضافة منفصلة في مجلد [`jetbrains/`](jetbrains/README.md).
+
 من داخل VS Code: افتح Extensions (`Ctrl+Shift+X`) وابحث عن **Zakrne** أو **ذكرني**، ثم Install.
 تعمل أيضاً على Cursor وVSCodium وغيرها عبر Open VSX.
 
