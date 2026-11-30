@@ -3,8 +3,7 @@
     <name>Zakrne - Azkar and Prayer Times</name>
     <vendor url="https://github.com/ANAS29-CODER/zakrne">Anas Ouda</vendor>
 
-    <description><![CDATA[
-<p><b>Zakrne (ذكرني)</b> reminds you of <i>dhikr</i> (Islamic remembrance) and prayer times while you code,
+    <description><![CDATA[<p>Zakrne reminds you of dhikr (Islamic remembrance) and prayer times while you code,
 without breaking your focus. Arabic interface. Free, open source, no tracking.</p>
 <ul>
   <li>A short dhikr every 15 minutes (configurable) as a notification that hides itself, with a soft sound.</li>

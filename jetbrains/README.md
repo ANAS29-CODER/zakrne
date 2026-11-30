@@ -15,7 +15,7 @@
 cd jetbrains
 ./gradlew buildPlugin        # على ويندوز: gradlew.bat buildPlugin
 ```
-الناتج: `build/distributions/zakrne-jetbrains-0.1.0.zip`.
+الناتج: `build/distributions/zakrne-jetbrains-<version>.zip`.
 
 ## التجربة في Android Studio
 Settings ← Plugins ← ⚙️ ← **Install Plugin from Disk…** ← اختر ملف الـ zip، ثم أعد التشغيل.
