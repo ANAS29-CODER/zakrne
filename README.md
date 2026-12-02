@@ -21,7 +21,10 @@
 </p>
 
 ## التثبيت
-**Android Studio وبيئات JetBrains:** متوفرة كإضافة منفصلة في مجلد [`jetbrains/`](jetbrains/README.md).
+| البيئة | الرابط |
+|---|---|
+| VS Code (و Cursor عبر Open VSX لاحقاً) | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=anasouda.zakrne) |
+| Android Studio وكل بيئات JetBrains | [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36629-zakrne--azkar-and-prayer-times) (الكود في [`jetbrains/`](jetbrains/README.md)) |
 
 من داخل VS Code: افتح Extensions (`Ctrl+Shift+X`) وابحث عن **Zakrne** أو **ذكرني**، ثم Install.
 تعمل أيضاً على Cursor وVSCodium وغيرها عبر Open VSX.

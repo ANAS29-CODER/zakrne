@@ -7,6 +7,9 @@
 - نافذة صغيرة فوق أي برنامج عندما تكون خارج بيئة التطوير (ويندوز، ماك، لينكس).
 - الوقت المتبقي للصلاة في شريط الحالة، أذكارك الخاصة، ساعات هدوء، وطرق حساب متعددة.
 
+**التثبيت:** Settings ← Plugins ← Marketplace ← ابحث عن **Zakrne** ← Install.
+([صفحة الإضافة](https://plugins.jetbrains.com/plugin/36629-zakrne--azkar-and-prayer-times))
+
 الأوامر: **Tools ← ذكرني**. الإعدادات: **Settings ← Tools ← ذكرني - Zakrne**.
 
 ## البناء
